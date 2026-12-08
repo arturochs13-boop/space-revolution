@@ -1,88 +1,93 @@
 # Space Revolution
 
-Shooter espacial 3D arcade. Vuelas por sectores sobre rieles, derribas guardianes y abordas la nave
-capital para pelear el jefe final a pie. Corre en el navegador y dentro de Reddit como post
-interactivo (Devvit).
+A fast 3D arcade space shooter that runs inside a Reddit post. You fly a ship on a fixed path,
+shoot down enemy squadrons, board a capital ship and finish a three-phase boss on foot. Rounds are
+short, controls work with mouse, keyboard or touch, and every player sees the same daily map.
 
-[Web](https://air-break.duckdns.org) · [Reddit](https://www.reddit.com/r/space_revolution_dev/) · [Repo](https://github.com/arturochs13-boop/space-revolution)
+**Who it is for:** Reddit communities that want a quick arcade game inside a post. Moderators install
+the app once, create a game post, and members play without downloads or accounts.
 
-## Qué es el juego
+## How a run works
 
-- **Fase de riel:** la nave avanza sola. Tú apuntas con el ratón dentro de una retícula limitada,
-  disparas, esquivas con barrel roll y lanzas misiles guiados.
-- **Sectores:** tutorial, cinturón de asteroides, ciudad de neón, anillos de hielo, río de lava,
-  cuenca de ácido y oasis. Cada uno tiene su escenario, sus peligros ambientales y sus drones.
-- **Asalto a pie:** al caer el último guardián abordas la nave capital, resuelves dos puertas de
-  trivia y huyes hasta el jefe de tres fases.
-- **Progresión:** medallas S/A/B/C por precisión, combo y bajas. El contenido del día se genera con
-  una semilla de la fecha UTC, así que todos los jugadores ven el mismo mapa.
-- **Extras:** hangar con naves personalizables, trofeos diarios, multijugador, música por sector y
-  controles táctiles.
+1. **Pick a sector.** The menu shows seven maps: tutorial, Kepler Belt (asteroids), Neon Prime (city),
+   Ice Rings, Lava Falls, Acid Rivers and Oasis.
+2. **Fly the rail.** The ship moves forward by itself. You aim with the mouse inside a limited
+   crosshair, fire, and avoid hazards such as falling ice, fireballs and acid.
+3. **Clear the sector.** Five guardians guard each sector, with short rail sections between them.
+4. **Board the capital ship.** On foot, open two security doors by answering Reddit trivia questions,
+   then escape to the boss. The boss has three phases: aimed bursts, a radial ring with a gap, a
+   rotating laser, and a core that opens for extra damage.
+5. **Get a score.** The result screen shows a medal (S/A/B/C), accuracy, kills, best combo and a rank.
+   A button lets the player post a trophy comment on the game post.
 
-## Tecnologías
+Extra features:
 
-| Área | Uso |
-| --- | --- |
-| TypeScript 5.9 | Todo el código |
-| React 19 | Menús, HUD, hangar y pantallas |
-| Three.js 0.182 + three.quarks | Motor 3D, partículas y efectos |
-| Vite 7 | Build y servidor de desarrollo |
-| Devvit 0.15 | App y post interactivo en Reddit |
-| Hono | Servidor de la app de Reddit (`/api/*`, triggers) |
-| PeerJS | Conexión del multijugador |
-| simplex-noise | Terreno y detalles del escenario |
-| WebAudio | Efectos de sonido sintetizados |
+- **Daily seed.** The map, enemies and layout come from the UTC date, so everyone plays the same run,
+  and the record is saved per sector on the device.
+- **Hangar.** Players pick a hull, add parts and paint it. The custom ship appears in play and in
+  multiplayer.
+- **Multiplayer.** Two to four pilots can fly together over a peer link. The host checks every shot
+  and hit, and each pilot sees the other ships as built in their hangar.
+- **Options.** Quality, bloom, reduced motion and separate music and effects volume.
 
-## Cómo jugar
+## Controls
 
-- **Web:** https://air-break.duckdns.org
-- **Reddit:** post de la app en `r/space_revolution_dev`.
+- **Fly:** move the mouse to aim; the ship follows the cursor. `WASD` or arrow keys also work.
+- **Fire:** hold the left mouse button. The cannon heats up and overheats if you hold too long.
+- **Boost:** `Shift`. **Barrel roll:** `Space` or `Q` (0.5 s of invulnerability).
+- **Missiles:** `R` or `F`. **Cockpit view:** `C`. **Pause:** `Esc` or `P`.
+- **Touch:** left joystick to steer, drag on the right half to aim, buttons for fire, boost and roll.
 
-### Controles
+## Install and open (moderators)
 
-- **Vuelo:** ratón para apuntar, `WASD`/flechas como alternativa.
-- **Disparo:** clic izquierdo mantenido. El cañón se calienta y entra en sobrecalentamiento.
-- **Boost:** `Shift`. **Barrel roll:** `Espacio` o `Q` (invulnerable 0,5 s).
-- **Misiles:** `R` o `F`. **Vista de cabina:** `C`. **Pausa:** `Esc` o `P`.
-- **Táctil:** joystick izquierdo para girar, arrastre a la derecha para apuntar, botones de acción.
+1. Install the app on your subreddit from the app page.
+2. Open the subreddit menu and choose **Create Space Revolution post**. This creates the game post.
+3. Share the post link. Members open it and play inside Reddit, on desktop or mobile.
 
-## Ejecutar en local
+The game also runs as a normal web page: https://air-break.duckdns.org
+
+## Permissions and data
+
+- `reddit` – reads the Reddit user name and the post context. It posts a trophy comment only when the
+  player taps the trophy button on the result screen.
+- `media` – uploads the trophy image that goes with that comment.
+- No HTTP fetch, no external services, no analytics. Progress and settings stay in the browser's
+  local storage. The app stores no personal data on the server.
+
+## Build and deploy
+
+The game is written in TypeScript, React 19, Three.js and Vite. The Reddit app uses Devvit 0.15 with a
+Hono server.
 
 ```bash
 npm install
-npm run dev        # http://127.0.0.1:5173
-npm run build      # typecheck + bundle en dist/
+
+npm run build          # typecheck + web bundle in dist/
+npm run dev            # local web dev server on 127.0.0.1:5173
+
+npm run build:devvit   # client and server bundles for Devvit
+npm run devvit:dev     # playtest in the test subreddit
+npm run devvit:upload  # upload a new version
+npx devvit install <subreddit>   # install the latest uploaded version
 ```
 
-## Estructura
+Server routes:
+
+- `GET /api/identity` – Reddit user and post context.
+- `POST /api/trophy` – checks the sector, uploads the trophy image and posts the comment.
+
+## Project layout
 
 ```
 src/
-  App.tsx          menú, sesión y flujo de pantallas
-  game/            motor 3D: vuelo, jefes, sectores, audio, hangar
-  net/             multijugador: protocolo, sesión y transporte
-  server/          servidor de Devvit (Hono)
-  shared/          datos compartidos: hangar y trofeos
-public/            modelos, mapas, audio y texturas
+  App.tsx      screens, menu and session flow
+  game/        3D engine: flight, levels, bosses, audio, hangar
+  net/         multiplayer protocol, session and transport
+  server/      Devvit server (Hono) with the API routes
+  shared/      hangar and trophy data used by client and server
+public/        models, maps, audio, trophies and icons
 ```
 
-## Reddit (Devvit)
-
-```bash
-npm run build:devvit                     # cliente y servidor para Devvit
-npm run devvit:dev                       # playtest en r/space_revolution_dev
-npm run devvit:upload                    # sube una versión nueva
-npx devvit install space_revolution_dev  # instala la última versión subida
-```
-
-## Despliegue
-
-La web es un sitio estático de Vercel servido desde `dist/`:
-
-```bash
-vercel --prod
-```
-
-## Licencia
+## License
 
 BSD-3-Clause.

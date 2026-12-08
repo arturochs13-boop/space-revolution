@@ -27,11 +27,14 @@
   "triggers": {
     "onAppInstall": "/internal/triggers/on-app-install"
   },
+  "marketingAssets": {
+    "icon": "assets/icon.png"
+  },
   "menu": {
     "items": [
       {
         "label": "Create Space Revolution post",
-        "description": "Open a new Space Revolution: Sector-X run",
+        "description": "Open a new Space Revolution run",
         "location": "subreddit",
         "forUserType": "moderator",
         "endpoint": "/internal/menu/post-create"
