@@ -1,0 +1,38 @@
+{
+  "name": "space-revolution",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "build:devvit": "vite build --config vite.devvit.config.ts",
+    "devvit:dev": "devvit playtest",
+    "devvit:upload": "npm run typecheck:server && devvit upload",
+    "typecheck:server": "tsc -p tsconfig.server.json"
+  },
+  "dependencies": {
+    "@devvit/start": "0.15.4",
+    "@devvit/web": "0.15.4",
+    "@hono/node-server": "^2.1.6",
+    "devvit": "0.15.4",
+    "hono": "^4.13.17",
+    "peerjs": "^1.5.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "simplex-noise": "^4.0.3",
+    "three": "^0.182.0",
+    "three.quarks": "^0.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.181.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  },
+  "license": "BSD-3-Clause"
+}

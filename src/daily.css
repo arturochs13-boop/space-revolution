@@ -1,0 +1,416 @@
+/* ---------------------------------------------------------------------------
+   Glow intermitente para títulos de menú (Hangar, Multiplayer, Daily).
+   El texto se queda siempre visible (color sólido) y late cada 1,5 s: nada de
+   rellenos transparentes que dejaban el rótulo en blanco en algunos navegadores.
+--------------------------------------------------------------------------- */
+.shine-text {
+  color: inherit;
+  animation: text-glow 1.5s ease-in-out infinite;
+}
+
+@keyframes text-glow {
+  0%,
+  100% {
+    color: #eaf7ff;
+    text-shadow:
+      0 0 2px rgba(255, 255, 255, 0.35),
+      0 0 6px rgba(103, 232, 249, 0.18);
+  }
+  50% {
+    color: #ffffff;
+    text-shadow:
+      0 0 6px rgba(255, 255, 255, 0.95),
+      0 0 16px rgba(103, 232, 249, 0.9),
+      0 0 30px rgba(34, 211, 238, 0.55);
+  }
+}
+
+.daily-toggle {
+  position: relative;
+}
+
+.daily-toggle.is-on {
+  border-color: var(--line-strong);
+  color: var(--cyan-bright);
+}
+
+/* El botón Daily comparte el mismo latido, un punto más suave. */
+.daily-toggle .shine-text {
+  animation-duration: 1.5s;
+}
+
+.diff.d4 {
+  color: #ff4d6d;
+}
+
+/* --------------------------------------------------------------- briefing */
+
+.daily-panel {
+  width: min(660px, 94vw);
+  max-height: min(88vh, 780px);
+  overflow-y: auto;
+}
+
+.daily-panel-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+
+.daily-worlds {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 14px;
+}
+
+.daily-world {
+  display: flex;
+  flex: 1;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(6, 12, 22, 0.6);
+  order: 1;
+}
+
+.daily-world:nth-child(2) {
+  order: 3;
+}
+
+.daily-world-mix {
+  order: 2;
+  color: var(--dim);
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.daily-world-art {
+  width: 66px;
+  height: 42px;
+  flex: none;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.daily-world-copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.daily-world-copy em {
+  color: var(--dim);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.daily-world-copy b {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.daily-panel-grid,
+.daily-modifiers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.daily-panel-grid > div,
+.daily-modifiers > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(6, 12, 22, 0.5);
+}
+
+.daily-panel-grid span,
+.daily-modifiers span {
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.daily-panel-grid b,
+.daily-modifiers b {
+  font-size: 15px;
+}
+
+.daily-panel-grid b em {
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: 0.04em;
+}
+
+.daily-panel-tagline {
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 13px;
+  font-style: italic;
+}
+
+.daily-modifiers {
+  margin-bottom: 14px;
+}
+
+.daily-modifiers b {
+  color: var(--cyan-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-panel-detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.daily-panel-detail > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.daily-panel-detail em {
+  color: var(--dim);
+  font-size: 10px;
+  font-style: normal;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.daily-palette {
+  display: flex;
+  gap: 5px;
+}
+
+.daily-palette i {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.daily-panel-foot {
+  margin: 12px 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------- trophy editor */
+
+.daily-trophy-card {
+  width: min(940px, 96vw);
+  max-height: 94vh;
+  overflow-y: auto;
+}
+
+.daily-trophy-sub {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+}
+
+.daily-trophy-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin: 12px 0 10px;
+}
+
+.daily-trophy-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.daily-swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.daily-swatch:hover {
+  transform: scale(1.1);
+}
+
+.daily-swatch.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(103, 232, 249, 0.5);
+}
+
+.daily-trophy-brushes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.daily-tool {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: rgba(8, 14, 26, 0.7);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.daily-tool.is-active {
+  border-color: var(--line-strong);
+  color: var(--cyan-bright);
+  background: rgba(12, 40, 52, 0.7);
+}
+
+.daily-tool:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.daily-brush-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.daily-brush-size input {
+  width: 92px;
+}
+
+.daily-brush-size b {
+  min-width: 18px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-trophy-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(6, 12, 22, 0.45);
+}
+
+.daily-stamps-label {
+  color: var(--dim);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.daily-stamps-hint {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  font-style: italic;
+}
+
+.daily-trophy-canvas-wrap {
+  position: relative;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #060b14;
+  background-image:
+    linear-gradient(rgba(120, 170, 220, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 170, 220, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+}
+
+.daily-trophy-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 960 / 600;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.daily-trophy-stamp {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(2, 6, 14, 0.72);
+  color: rgba(190, 214, 240, 0.75);
+  font-size: 10px;
+  font-family: 'Consolas', 'Courier New', ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.daily-trophy-hint {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.daily-trophy-preview {
+  margin: 12px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.daily-trophy-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .daily-panel-grid,
+  .daily-modifiers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .daily-trophy-tools {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .daily-world-art {
+    width: 48px;
+    height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shine-text {
+    animation: none;
+    color: #eaf7ff;
+    text-shadow: 0 0 8px rgba(103, 232, 249, 0.35);
+  }
+}

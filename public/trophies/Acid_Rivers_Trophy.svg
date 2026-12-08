@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="768" viewBox="0 0 1408 768">
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.42" r="0.78">
+      <stop offset="0" stop-color="#0d3413"/>
+      <stop offset="0.55" stop-color="#062009"/>
+      <stop offset="1" stop-color="#020c06"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9dff4d" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#39ff14" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#03120a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5e7a4a"/>
+      <stop offset="0.32" stop-color="#2c3d2a"/>
+      <stop offset="0.55" stop-color="#6f8f52"/>
+      <stop offset="0.78" stop-color="#1d2a1c"/>
+      <stop offset="1" stop-color="#12200f"/>
+    </linearGradient>
+    <linearGradient id="metalDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3c5232"/>
+      <stop offset="1" stop-color="#0e180d"/>
+    </linearGradient>
+    <linearGradient id="acid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9ffb8"/>
+      <stop offset="0.35" stop-color="#9dff4d"/>
+      <stop offset="1" stop-color="#2f7a12"/>
+    </linearGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3d26"/>
+      <stop offset="0.6" stop-color="#182615"/>
+      <stop offset="1" stop-color="#080f08"/>
+    </linearGradient>
+    <linearGradient id="plinth" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#101b10"/>
+      <stop offset="0.5" stop-color="#2a3a24"/>
+      <stop offset="1" stop-color="#0b140b"/>
+    </linearGradient>
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="16" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="36"/>
+    </filter>
+  </defs>
+
+  <rect width="1408" height="768" fill="url(#bg)"/>
+
+  <!-- Toxic haze and floating spores -->
+  <ellipse cx="704" cy="330" rx="430" ry="330" fill="url(#halo)"/>
+  <g fill="#9dff4d" opacity="0.55">
+    <circle cx="250" cy="250" r="4"/>
+    <circle cx="330" cy="180" r="2.5"/>
+    <circle cx="190" cy="420" r="3"/>
+    <circle cx="1130" cy="220" r="3.5"/>
+    <circle cx="1210" cy="360" r="2.5"/>
+    <circle cx="1060" cy="470" r="3"/>
+    <circle cx="420" cy="520" r="2.5"/>
+    <circle cx="980" cy="160" r="2"/>
+  </g>
+  <ellipse cx="704" cy="600" rx="520" ry="90" fill="#5cff2e" opacity="0.1" filter="url(#soft)"/>
+
+  <!-- Rock pedestal -->
+  <path d="M430 664 L470 566 L560 534 L640 540 L704 520 L770 540 L850 534 L938 566 L978 664 Z" fill="url(#rock)"/>
+  <path d="M470 566 L560 534 L640 540 L704 520 L770 540 L850 534 L938 566 L920 590 L488 590 Z" fill="#33452a" opacity="0.65"/>
+  <g fill="#7dff5f" opacity="0.5">
+    <path d="M520 580 L548 560 L560 588 Z"/>
+    <path d="M860 574 L884 552 L898 584 Z"/>
+    <path d="M690 548 L714 534 L730 552 Z"/>
+  </g>
+
+  <!-- Cup base and stem -->
+  <ellipse cx="704" cy="560" rx="150" ry="34" fill="url(#metalDark)"/>
+  <path d="M660 552 L664 470 L744 470 L748 552 Z" fill="url(#metal)"/>
+  <ellipse cx="704" cy="470" rx="44" ry="14" fill="#4a6440"/>
+  <ellipse cx="704" cy="552" rx="88" ry="24" fill="#1b2a18"/>
+
+  <!-- Bowl -->
+  <path d="M470 200 C486 320 570 382 704 382 C838 382 922 320 938 200 Z" fill="url(#metal)"/>
+  <path d="M508 214 C528 312 596 356 704 356 C812 356 880 312 900 214 Z" fill="#101a0f" opacity="0.55"/>
+  <!-- Acid filling the bowl -->
+  <path d="M500 218 C524 308 594 350 704 350 C814 350 884 308 908 218 C860 262 800 280 704 280 C608 280 548 262 500 218 Z" fill="url(#acid)" filter="url(#glow)"/>
+  <ellipse cx="704" cy="240" rx="196" ry="40" fill="#e9ffb8" opacity="0.35"/>
+  <g fill="#e9ffb8" opacity="0.7">
+    <circle cx="640" cy="252" r="9"/>
+    <circle cx="700" cy="236" r="6"/>
+    <circle cx="764" cy="258" r="8"/>
+    <circle cx="612" cy="270" r="4"/>
+    <circle cx="800" cy="272" r="5"/>
+  </g>
+
+  <!-- Rim -->
+  <ellipse cx="704" cy="200" rx="236" ry="46" fill="none" stroke="url(#metal)" stroke-width="34"/>
+  <ellipse cx="704" cy="200" rx="236" ry="46" fill="none" stroke="#9dff4d" stroke-width="4" opacity="0.55" filter="url(#glow)"/>
+
+  <!-- Handles -->
+  <path d="M468 214 C356 206 330 300 402 344 C444 370 482 350 500 326" fill="none" stroke="url(#metal)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M940 214 C1052 206 1078 300 1006 344 C964 370 926 350 908 326" fill="none" stroke="url(#metal)" stroke-width="30" stroke-linecap="round"/>
+  <path d="M470 222 C382 220 366 300 424 334" fill="none" stroke="#9dff4d" stroke-width="3" opacity="0.5"/>
+  <path d="M938 222 C1026 220 1042 300 984 334" fill="none" stroke="#9dff4d" stroke-width="3" opacity="0.5"/>
+
+  <!-- Acid dripping over the rim -->
+  <g fill="url(#acid)" filter="url(#glow)">
+    <path d="M540 226 C534 250 540 268 548 286 C556 268 560 248 552 226 Z"/>
+    <path d="M856 232 C850 262 858 284 866 300 C874 282 878 256 870 232 Z"/>
+    <path d="M700 244 C696 268 702 286 706 302 C712 284 716 264 710 244 Z"/>
+  </g>
+  <g fill="#e9ffb8" opacity="0.7">
+    <circle cx="548" cy="292" r="4"/>
+    <circle cx="866" cy="306" r="4.5"/>
+    <circle cx="706" cy="308" r="3.5"/>
+  </g>
+
+  <!-- Engraved details on the bowl -->
+  <g fill="none" stroke="#9dff4d" stroke-width="3" opacity="0.55">
+    <path d="M566 300 C600 332 650 344 704 344 C758 344 808 332 842 300"/>
+    <path d="M596 326 C626 348 664 356 704 356 C744 356 782 348 812 326"/>
+  </g>
+
+  <!-- Hazard strips on the base -->
+  <g fill="#9dff4d" opacity="0.6">
+    <rect x="600" y="512" width="28" height="8" rx="2"/>
+    <rect x="646" y="512" width="28" height="8" rx="2"/>
+    <rect x="692" y="512" width="28" height="8" rx="2"/>
+    <rect x="738" y="512" width="28" height="8" rx="2"/>
+    <rect x="784" y="512" width="28" height="8" rx="2"/>
+  </g>
+</svg>

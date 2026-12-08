@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Cinturón de Kepler">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#030711"/>
+      <stop offset="0.55" stop-color="#071525"/>
+      <stop offset="1" stop-color="#120b1d"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.24" cy="0.22" r="0.45">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.95"/>
+      <stop offset="0.3" stop-color="#ff7a3d" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#ff7a3d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="planet" cx="0.34" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#4c6b86"/>
+      <stop offset="0.55" stop-color="#22364a"/>
+      <stop offset="1" stop-color="#070d18"/>
+    </radialGradient>
+    <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f6279"/>
+      <stop offset="0.55" stop-color="#26323f"/>
+      <stop offset="1" stop-color="#0e151e"/>
+    </linearGradient>
+    <linearGradient id="rockLit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8aa0b8"/>
+      <stop offset="1" stop-color="#2d3d4f"/>
+    </linearGradient>
+    <radialGradient id="rim" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.6" stop-color="#67e8f9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#67e8f9" stop-opacity="0.32"/>
+    </radialGradient>
+    <pattern id="stars" width="210" height="170" patternUnits="userSpaceOnUse">
+      <circle cx="24" cy="30" r="1.1" fill="#dff6ff" opacity="0.65"/>
+      <circle cx="120" cy="80" r="0.8" fill="#ffffff" opacity="0.5"/>
+      <circle cx="176" cy="24" r="1.3" fill="#a5d8ff" opacity="0.55"/>
+      <circle cx="70" cy="138" r="0.9" fill="#ffffff" opacity="0.4"/>
+      <circle cx="190" cy="128" r="0.7" fill="#ffd9a8" opacity="0.5"/>
+    </pattern>
+    <pattern id="dust" width="140" height="120">
+      <circle cx="10" cy="20" r="1.4" fill="#8ea6c6" opacity="0.75"/>
+      <circle cx="52" cy="64" r="1" fill="#ffffff" opacity="0.5"/>
+      <circle cx="104" cy="34" r="1.6" fill="#ffb347" opacity="0.4"/>
+      <circle cx="80" cy="100" r="0.9" fill="#8ea6c6" opacity="0.6"/>
+    </pattern>
+    <filter id="blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#sun)"/>
+  <rect width="1200" height="675" fill="url(#stars)" opacity="0.8"/>
+
+  <g transform="translate(800 470)">
+    <circle r="250" fill="url(#planet)"/>
+    <path d="M-250 0a250 250 0 0 1 500 0" fill="none" stroke="#6f8ea8" stroke-opacity="0.35" stroke-width="3"/>
+    <ellipse rx="390" ry="76" fill="none" stroke="#7f9cb5" stroke-opacity="0.3" stroke-width="10" transform="rotate(-16)"/>
+    <ellipse rx="352" ry="62" fill="none" stroke="#c7d5e8" stroke-opacity="0.14" stroke-width="3" transform="rotate(-16)"/>
+    <ellipse rx="430" ry="90" fill="none" stroke="#67e8f9" stroke-opacity="0.12" stroke-width="2" transform="rotate(-16)"/>
+    <circle r="250" fill="url(#rim)"/>
+  </g>
+
+  <g opacity="0.9">
+    <path d="M60 520c40-90 120-150 210-140 90 10 150 60 168 140Z" fill="#0a111c"/>
+    <path d="M880 560c30-70 90-120 160-126 70-6 130 30 160 126Z" fill="#0a111c"/>
+  </g>
+
+  <g stroke="none">
+    <path d="M120 210l84-38 86 44 22 82-66 62-92-18-46-66Z" fill="url(#rock)"/>
+    <path d="M204 172l86 44-30 58-70-20Z" fill="url(#rockLit)" opacity="0.55"/>
+    <path d="M160 320l44 40-72 18Z" fill="#1a2430"/>
+    <path d="M290 256l56-30 62 30 12 60-52 42-66-20Z" fill="url(#rock)" opacity="0.85"/>
+    <path d="M440 140l46-26 54 28 8 54-46 30-52-20Z" fill="url(#rock)" opacity="0.65"/>
+    <path d="M1010 170l70-40 76 42 14 72-62 50-78-22Z" fill="url(#rock)"/>
+    <path d="M1080 130l76 42-38 54-60-22Z" fill="url(#rockLit)" opacity="0.4"/>
+    <path d="M920 360l44-20 52 28 4 46-42 26-50-24Z" fill="url(#rock)" opacity="0.8"/>
+    <path d="M640 560l96-46 98 48 18 84-84 44-106-32Z" fill="url(#rock)"/>
+    <path d="M736 514l98 48-62 46-64-20Z" fill="url(#rockLit)" opacity="0.32"/>
+  </g>
+
+  <g fill="#0a111c" opacity="0.85">
+    <path d="M420 610l72-30 74 36 8 59h-166Z"/>
+    <path d="M0 660l90-42 100 40 8 17H0Z"/>
+  </g>
+
+  <g filter="url(#glow)" opacity="0.65">
+    <path d="M330 220c90 18 160 10 220-30" fill="none" stroke="#67e8f9" stroke-width="2" stroke-dasharray="3 16"/>
+    <path d="M620 380c110-16 190-60 250-120" fill="none" stroke="#ffb347" stroke-width="1.5" stroke-dasharray="2 20"/>
+  </g>
+
+  <g transform="translate(690 300)">
+    <path d="M0 0l62 16-22 18 48 8-96 30 24-32-44-10Z" fill="#ffb347" opacity="0.9" filter="url(#glow)"/>
+  </g>
+
+  <g opacity="0.55" fill="url(#dust)">
+    <rect width="1200" height="675"/>
+  </g>
+
+  <rect y="450" width="1200" height="225" fill="url(#sky)" opacity="0.45"/>
+</svg>

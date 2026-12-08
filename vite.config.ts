@@ -1,0 +1,16 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()],
+  build: {
+    target: 'es2020',
+    assetsInlineLimit: 4096,
+    rollupOptions: {
+      output: {
+        // Keep the 3D engine in its own long-lived chunk; the menu loads without it.
+        manualChunks: { three: ['three'] },
+      },
+    },
+  },
+});

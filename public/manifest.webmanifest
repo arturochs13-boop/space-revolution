@@ -1,0 +1,26 @@
+{
+  "name": "Space Revolution · Sector-X",
+  "short_name": "Space Revolution",
+  "description": "3D arcade air combat in your browser. Rails, energy rings, homing missiles and a final boss. A new seed every 24 h.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#04060d",
+  "theme_color": "#05070f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

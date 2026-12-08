@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.vercel/
+.DS_Store
+.env
+.env.*
+!.env.example
+logic_carga.db

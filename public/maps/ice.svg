@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Anillos de hielo del gigante helado">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#020713"/>
+      <stop offset="0.5" stop-color="#071b31"/>
+      <stop offset="1" stop-color="#0b2f45"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.36" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#e8fbff"/>
+      <stop offset="0.45" stop-color="#8fd8ea"/>
+      <stop offset="0.8" stop-color="#2b7895"/>
+      <stop offset="1" stop-color="#0d2a3d"/>
+    </radialGradient>
+    <radialGradient id="aurora" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7df9ff" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b6b86"/>
+      <stop offset="0.4" stop-color="#12394f"/>
+      <stop offset="1" stop-color="#050f1c"/>
+    </linearGradient>
+    <linearGradient id="shard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bdf4ff" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#3f93ad" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#0a2233" stop-opacity="0.1"/>
+    </linearGradient>
+    <pattern id="stars" width="180" height="160" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="26" r="1.1" fill="#e2fbff" opacity="0.75"/>
+      <circle cx="94" cy="72" r="0.8" fill="#ffffff" opacity="0.5"/>
+      <circle cx="148" cy="18" r="1.3" fill="#a5f3fc" opacity="0.55"/>
+      <circle cx="58" cy="130" r="0.9" fill="#ffffff" opacity="0.4"/>
+      <circle cx="166" cy="116" r="0.7" fill="#a5f3fc" opacity="0.5"/>
+    </pattern>
+    <filter id="blur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="26"/>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#stars)"/>
+  <ellipse cx="520" cy="110" rx="620" ry="150" fill="url(#aurora)" opacity="0.7"/>
+  <path d="M0 190c200-90 380-80 560-20 180 60 380 46 640-30v-80H0Z" fill="url(#aurora)" opacity="0.5" filter="url(#blur)"/>
+
+  <g transform="translate(820 300)">
+    <circle r="215" fill="url(#moon)"/>
+    <ellipse cx="-40" cy="-60" rx="64" ry="28" fill="#ffffff" opacity="0.16"/>
+    <ellipse cx="66" cy="52" rx="90" ry="34" fill="#062033" opacity="0.35"/>
+    <ellipse cx="-70" cy="96" rx="58" ry="22" fill="#062033" opacity="0.3"/>
+    <ellipse rx="320" ry="64" fill="none" stroke="#c9f6ff" stroke-opacity="0.35" stroke-width="7" transform="rotate(-14)"/>
+    <ellipse rx="286" ry="52" fill="none" stroke="#7df9ff" stroke-opacity="0.16" stroke-width="2" transform="rotate(-14)"/>
+    <circle r="215" fill="none" stroke="#bff4ff" stroke-opacity="0.35" stroke-width="2"/>
+  </g>
+
+  <g opacity="0.85" filter="url(#soft)">
+    <path d="M180 210c70-16 120 4 168 44" fill="none" stroke="#a5f3fc" stroke-width="2" stroke-dasharray="12 26"/>
+    <path d="M240 160c40 30 60 64 66 110" fill="none" stroke="#67e8f9" stroke-width="1.5" stroke-dasharray="6 22"/>
+  </g>
+
+  <g>
+    <path d="M0 675V455l120-44 108 32 96-52 122 44 92-18 114 56 96-24 116 40 80-16 156 32v170Z" fill="url(#ice)"/>
+    <path d="M0 675V520l140-24 96 34 128-18 106 46 118-30 112 38 120-24 130 34 150-20v119Z" fill="#071826"/>
+  </g>
+
+  <g fill="url(#shard)">
+    <path d="M130 470l52-96 44 108-26 92-58 18Z"/>
+    <path d="M260 452l30-76 36 78-14 74-42 12Z" opacity="0.8"/>
+    <path d="M470 470l58-118 52 126-30 92-72 10Z"/>
+    <path d="M640 500l40-80 44 86-20 76-54 6Z" opacity="0.75"/>
+    <path d="M950 466l46-100 50 108-24 88-62 10Z" opacity="0.85"/>
+  </g>
+  <g fill="#bdf4ff" opacity="0.5">
+    <path d="M182 374l18 30-26 12Z"/>
+    <path d="M496 400l22 28-30 10Z"/>
+    <path d="M986 366l20 32-28 10Z"/>
+  </g>
+  <g stroke="#7df9ff" stroke-opacity="0.35" stroke-width="2" fill="none">
+    <path d="M90 560l80-40 70 30 90-46 80 34 100-30 90 42"/>
+    <path d="M340 590l70-34 84 22 74-40 82 38 70-16"/>
+  </g>
+
+  <g fill="none" stroke="#e2fbff" opacity="0.3">
+    <path d="M0 640c200-20 360 10 540 0s360-30 660-4"/>
+  </g>
+
+  <g transform="translate(330 250)">
+    <circle r="44" fill="none" stroke="#7df9ff" stroke-opacity="0.3" stroke-width="2"/>
+    <circle r="64" fill="none" stroke="#7df9ff" stroke-opacity="0.12" stroke-width="1"/>
+    <circle r="5" fill="#bff4ff" filter="url(#soft)"/>
+  </g>
+
+  <rect y="440" width="1200" height="235" fill="url(#sky)" opacity="0.35"/>
+</svg>

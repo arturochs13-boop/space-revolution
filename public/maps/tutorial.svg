@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Tutorial: pista de pruebas plana">
+  <rect width="1200" height="675" fill="#050b16"/>
+  <rect width="1200" height="675" fill="#071322" opacity="0.55"/>
+
+  <!-- Flat ground grid -->
+  <g stroke="#0e7490" stroke-width="2" opacity="0.55">
+    <path d="M0 560h1200M0 600h1200M0 645h1200"/>
+    <path d="M120 675L420 520M300 675L480 520M480 675L540 520M600 675v-155M720 675l60-155M900 675l-60-155M1080 675l-180-155"/>
+  </g>
+  <g stroke="#22d3ee" stroke-width="3" opacity="0.7">
+    <path d="M0 520h1200"/>
+    <path d="M260 675L440 520M600 675V520M940 675L760 520"/>
+  </g>
+
+  <!-- Stars: flat dots -->
+  <g fill="#dff6ff">
+    <circle cx="120" cy="90" r="2" opacity="0.5"/>
+    <circle cx="310" cy="150" r="1.6" opacity="0.4"/>
+    <circle cx="480" cy="70" r="2.4" opacity="0.55"/>
+    <circle cx="720" cy="120" r="1.8" opacity="0.45"/>
+    <circle cx="900" cy="60" r="2" opacity="0.5"/>
+    <circle cx="1070" cy="150" r="1.6" opacity="0.4"/>
+    <circle cx="1050" cy="330" r="2" opacity="0.45"/>
+    <circle cx="190" cy="330" r="1.8" opacity="0.4"/>
+    <circle cx="620" cy="190" r="2.2" opacity="0.5"/>
+    <circle cx="770" cy="260" r="1.5" opacity="0.4"/>
+  </g>
+
+  <!-- Course rings -->
+  <g fill="none" stroke-linecap="round">
+    <circle cx="430" cy="330" r="118" stroke="#0e7490" stroke-width="18" opacity="0.5"/>
+    <circle cx="430" cy="330" r="118" stroke="#22d3ee" stroke-width="6"/>
+    <circle cx="700" cy="300" r="150" stroke="#0e7490" stroke-width="18" opacity="0.45"/>
+    <circle cx="700" cy="300" r="150" stroke="#67e8f9" stroke-width="6" opacity="0.9"/>
+    <circle cx="980" cy="330" r="104" stroke="#5b21b6" stroke-width="18" opacity="0.5"/>
+    <circle cx="980" cy="330" r="104" stroke="#a78bfa" stroke-width="6"/>
+  </g>
+
+  <!-- Flight path -->
+  <path d="M210 500C330 470 350 390 430 330s210-40 270-30 170 10 210 30" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="2 18" opacity="0.8"/>
+
+  <!-- Practice ship: flat triangle silhouette -->
+  <g transform="translate(210 500) rotate(-16)">
+    <path d="M0-34L18 22L0 13L-18 22Z" fill="#e8fbff"/>
+    <path d="M0-34L0 13L-18 22Z" fill="#9fe9f5"/>
+    <rect x="-9" y="20" width="18" height="8" rx="3" fill="#22d3ee"/>
+    <path d="M-34 19L-18 9L-18 25Z" fill="#334155"/>
+    <path d="M34 19L18 9L18 25Z" fill="#334155"/>
+  </g>
+
+  <!-- Boss target mark -->
+  <g transform="translate(980 330)">
+    <circle r="38" fill="#1e1b4b" stroke="#a78bfa" stroke-width="5"/>
+    <circle r="16" fill="#a78bfa"/>
+    <path d="M-58 0h18M58 0H40M0-58v18M0 58V40" stroke="#a78bfa" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Flat footer bar -->
+  <rect y="640" width="1200" height="35" fill="#071322"/>
+</svg>
